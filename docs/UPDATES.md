@@ -46,8 +46,8 @@ Trzymaj klucz w co najmniej dwóch miejscach poza repozytorium.
 ### Budowanie na git.croolyy.com
 
 Forgejo Actions (`.forgejo/workflows/build.yml`) testuje i buduje APK po każdym wysłaniu na `main`.
-Wysłanie tagu `v<versionName>` tworzy tam wydanie testowe z podpisanym APK, sumą kontrolną
-i gotowym `updates.json`, w którym trzeba uzupełnić `notes`. Klucz jest w sekrecie repozytorium
+Jeśli `versionName` nie ma jeszcze wydania, workflow sam tworzy tag `v<versionName>` i wydanie testowe
+z podpisanym APK, sumą kontrolną, opisem z `docs/RELEASE_NOTES.md` i gotowym `updates.json`, w którym trzeba uzupełnić `notes`. Klucz jest w sekrecie repozytorium
 `DEBUG_KEYSTORE_BASE64`; workflow sprawdza odcisk certyfikatu i przerywa przy niezgodności.
 
 Aplikacje do 1.3.0 włącznie szukają aktualizacji tylko na GitHubie. Do czasu przejścia na nowy adres
