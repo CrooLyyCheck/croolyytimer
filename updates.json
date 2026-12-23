@@ -2,16 +2,16 @@
   "schemaVersion": 1,
   "stable": null,
   "preview": {
-    "versionCode": 4,
-    "versionName": "1.2.1",
-    "tag": "v1.2.1",
-    "apkName": "CrooLyyTimer-1.2.1-debug.apk",
-    "sha256": "4fac51d24f56d1cb9e218044453e144075885f9b96ea26c81c9cdf441019d233",
-    "size": 24497663,
+    "versionCode": 5,
+    "versionName": "1.3.0",
+    "tag": "v1.3.0",
+    "apkName": "CrooLyyTimer-1.3.0-debug.apk",
+    "sha256": "fb2fbb0c8872a457a28473a3daead45e7c8c73ba8d306469ec972f82b98d6b62",
+    "size": 24579583,
     "minSdk": 26,
     "signerSha256": [
-      "1c63a1c1f01e257044330bba833f688f8190850f9671ab269c01b4cb49ba1bd5"
+      "b7e9309502bd640ac32ecfec6fc189473d983bae25671426b6f28a0cf93f1c75"
     ],
-    "notes": "Android 17+: duży, czytelny czas w treści powiadomienia i wspólny pomiar dla pastylki. Ukryty mały licznik nagłówka, zachowana pauza i wznowienie."
+    "notes": "UWAGA: tej wersji nie da się zainstalować na 1.2.1 przyciskiem poniżej, bo ma nowy klucz podpisu. Najpierw utwórz kopię ZIP w Ustawieniach i sprawdź, że plik istnieje. Potem odinstaluj aplikację, zainstaluj APK z „Informacje o wydaniu” i przywróć kopię. Bez ZIP-a stracisz bibliotekę. Nowości: podsumowania dnia, tygodnia, miesiąca, kwartału, roku i całej historii oraz szczegółowe statystyki."
   }
 }
