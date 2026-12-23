@@ -1,0 +1,1 @@
+Aplikacja sprawdza i pobiera aktualizacje z git.croolyy.com zamiast z GitHuba. Biblioteka, stopery i ustawienia zostają bez zmian. UWAGA przy wersji 1.2.1 lub starszej: ma inny klucz podpisu, więc najpierw utwórz kopię ZIP w Ustawieniach, zapisz ją poza aplikacją, odinstaluj starą wersję, zainstaluj nową i przywróć kopię. Bez ZIP-a stracisz bibliotekę.

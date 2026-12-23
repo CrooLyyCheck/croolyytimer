@@ -17,6 +17,7 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.LocalContext
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import pl.croolyy.timer.network.RepoHttp
 import pl.croolyy.timer.BuildConfig
 import pl.croolyy.timer.backup.DriveBackup
 import pl.croolyy.timer.data.AppSettings
@@ -57,7 +58,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
         if (granted) vm.runAction { vm.app.notifications.refresh() } else notificationSettings()
     }
     fun openLink(path: String) {
-        runCatching { links.openUri("https://github.com/CrooLyyCheck/croolyytimer/blob/main/$path") }
+        runCatching { links.openUri("${RepoHttp.REPO}/src/branch/main/$path") }
             .onFailure { vm.error("Nie można otworzyć przeglądarki.") }
     }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp), verticalArrangement = Arrangement.spacedBy(22.dp)) {
@@ -145,7 +146,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
     }
     deleteBackup?.let { backup -> ConfirmDialog("Usunąć kopię z Google Drive?", "Usuniesz trwale tylko wybraną kopię: ${backup.name}. Pozostałe kopie i dane w telefonie zostaną zachowane.", onDismiss = { deleteBackup = null }) { vm.deleteDrive(backup) } }
     if (privacy) AlertDialog(onDismissRequest = { privacy = false }, title = { Text("Twoje dane należą do Ciebie") },
-        text = { Text("Twoja biblioteka i pomiary działają offline, bez reklam i analityki. Gdy szukasz okładki, wpisany tytuł trafia do Open Library. Aktualizacje i dane do sprawdzenia hasła administratora pobieramy z GitHuba. Wpisane hasło jest sprawdzane w telefonie i nigdzie go nie wysyłamy. Automatyczne sprawdzanie aktualizacji można wyłączyć. Konto Google służy wyłącznie kopiom na Google Drive. Kopia ZIP zawiera bibliotekę i ustawienia czytania, ale nie odblokowanie stopera. Usunięcie aplikacji usuwa lokalne dane — zachowaj kopię zapasową.") },
+        text = { Text("Twoja biblioteka i pomiary działają offline, bez reklam i analityki. Gdy szukasz okładki, wpisany tytuł trafia do Open Library. Aktualizacje i dane do sprawdzenia hasła administratora pobieramy z git.croolyy.com. Wpisane hasło jest sprawdzane w telefonie i nigdzie go nie wysyłamy. Automatyczne sprawdzanie aktualizacji można wyłączyć. Konto Google służy wyłącznie kopiom na Google Drive. Kopia ZIP zawiera bibliotekę i ustawienia czytania, ale nie odblokowanie stopera. Usunięcie aplikacji usuwa lokalne dane — zachowaj kopię zapasową.") },
         confirmButton = { TextButton({ privacy = false }) { Text("Rozumiem") } })
     if (licenses) AlertDialog(onDismissRequest = { licenses = false }, title = { Text("Licencja i biblioteki") }, text = {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {

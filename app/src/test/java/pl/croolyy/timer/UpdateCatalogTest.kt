@@ -3,7 +3,7 @@ package pl.croolyy.timer
 import org.junit.Assert.*
 import org.junit.Test
 import pl.croolyy.timer.update.*
-import pl.croolyy.timer.network.GitHubHttp
+import pl.croolyy.timer.network.RepoHttp
 import pl.croolyy.timer.data.sha256File
 import java.nio.file.Files
 
@@ -24,10 +24,13 @@ class UpdateCatalogTest {
         assertThrows(IllegalArgumentException::class.java) { release().copy(size = MAX_APK_BYTES + 1).validate() }
         assertThrows(IllegalArgumentException::class.java) { release().copy(signerSha256 = emptySet()).validate() }
         assertThrows(IllegalArgumentException::class.java) { UpdateCatalog.parse("""{"schemaVersion":9}""") }
-        assertFalse(GitHubHttp.allowed("http://github.com/file"))
-        assertFalse(GitHubHttp.allowed("https://github.com.attacker.test/file"))
-        assertFalse(GitHubHttp.allowed("https://token@github.com/file"))
-        assertTrue(GitHubHttp.allowed("https://release-assets.githubusercontent.com/file?signature=public-download"))
+        assertFalse(RepoHttp.allowed("http://git.croolyy.com/file"))
+        assertFalse(RepoHttp.allowed("https://git.croolyy.com.attacker.test/file"))
+        assertFalse(RepoHttp.allowed("https://token@git.croolyy.com/file"))
+        assertFalse(RepoHttp.allowed("https://github.com/file"))
+        assertTrue(RepoHttp.allowed(RepoHttp.RAW + "updates.json?t=1"))
+        assertTrue(RepoHttp.allowed(release().downloadUrl))
+        assertEquals("https://git.croolyy.com/CrooLyyCheck/croolyytimer/releases/download/v1.2.0/CrooLyyTimer-1.2.0-debug.apk", release().downloadUrl)
     }
     @Test fun verifierChecksActualBytesIdentityVersionAndSigningCertificate() {
         val file = Files.createTempFile("update", ".apk").toFile()

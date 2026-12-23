@@ -14,12 +14,14 @@ try {
     if ($NoPush) { Write-Host 'Zapisano lokalnie. Opublikuj config/admin-verifier.json, aby udostępnić nowe hasło aplikacji.'; return }
     $branch = & git branch --show-current
     if ($LASTEXITCODE -ne 0 -or $branch -ne 'main') { throw 'Hash zapisano lokalnie. Publikacja wymaga gałęzi main.' }
+    $origin = & git remote get-url origin
+    if ($origin -notmatch 'git\.croolyy\.com') { throw 'Hash zapisano lokalnie. Aplikacja czyta go z git.croolyy.com, a origin wskazuje inny serwer.' }
     & git add -- config/admin-verifier.json
     if ($LASTEXITCODE -ne 0) { throw 'Nie udało się przygotować weryfikatora do publikacji.' }
     & git commit --only -m 'Rotate administrator password verifier' -- config/admin-verifier.json
     if ($LASTEXITCODE -ne 0) { throw 'Nie udało się zapisać zmiany w Git.' }
     & git push origin main
-    if ($LASTEXITCODE -ne 0) { throw 'Weryfikator zapisano, ale publikacja nie powiodła się. Sprawdź dostęp do GitHuba i uruchom git push origin main.' }
+    if ($LASTEXITCODE -ne 0) { throw 'Weryfikator zapisano, ale publikacja nie powiodła się. Sprawdź dostęp do git.croolyy.com i uruchom git push origin main.' }
     Write-Host 'Gotowe. Nowe hasło jest opublikowane w repo jako hash. APK 1.2+ pobierze go przy odblokowaniu.'
     Write-Host 'Nie trzeba budować ani instalować kolejnej wersji aplikacji.'
 } finally { Pop-Location }

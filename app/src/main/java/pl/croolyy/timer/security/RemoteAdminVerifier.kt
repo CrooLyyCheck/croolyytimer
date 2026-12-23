@@ -2,7 +2,7 @@ package pl.croolyy.timer.security
 
 import kotlinx.coroutines.*
 import kotlinx.serialization.json.Json
-import pl.croolyy.timer.network.GitHubHttp
+import pl.croolyy.timer.network.RepoHttp
 import java.util.Base64
 
 class AdminVerificationUnavailable : Exception("Nie można sprawdzić hasła administratora. Połącz się z internetem i spróbuj ponownie.")
@@ -15,7 +15,7 @@ object RemoteAdminVerifier {
     suspend fun fetch(): AdminVerifier = withContext(Dispatchers.IO) {
         try {
             // A fresh lookup for each administrator attempt; no old password cached offline.
-            parse(GitHubHttp.bytes(GitHubHttp.RAW + "config/admin-verifier.json?t=${System.currentTimeMillis()}", 4096).toString(Charsets.UTF_8))
+            parse(RepoHttp.bytes(RepoHttp.RAW + "config/admin-verifier.json?t=${System.currentTimeMillis()}", 4096).toString(Charsets.UTF_8))
         } catch (e: Exception) {
             if (e is CancellationException) throw e
             throw AdminVerificationUnavailable()

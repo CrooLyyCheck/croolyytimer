@@ -73,7 +73,7 @@ class OpenLibraryClient(private val cacheDir: File, private val fetch: (String, 
                 require(url.protocol == "https" && url.host in setOf("openlibrary.org", "covers.openlibrary.org")) { "Nieprawidłowy adres okładki." }
                 val connection = (url.openConnection() as HttpURLConnection).apply {
                     connectTimeout = 15_000; readTimeout = 20_000; instanceFollowRedirects = false
-                    setRequestProperty("User-Agent", "CrooLyyTimer/1.1 (+https://github.com/CrooLyyCheck/croolyytimer)")
+                    setRequestProperty("User-Agent", "CrooLyyTimer/1.1 (+https://git.croolyy.com/CrooLyyCheck/croolyytimer)")
                     setRequestProperty("Accept", if (url.host == "covers.openlibrary.org") "image/jpeg,image/*" else "application/json")
                 }
                 try {

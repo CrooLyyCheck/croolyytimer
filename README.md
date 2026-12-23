@@ -40,7 +40,7 @@ Rzeczywiste komponenty Android wyrenderowane w testach Robolectric; przykładowa
 - Osobny zwykły stoper, domyślnie zablokowany, z własną historią.
 - Systemowe powiadomienie z licznikiem, pauzą i wznowieniem; prośba o Live Update na Androidzie 16+.
   Android 17+: duży czas w treści karty, wspólny pomiar dla karty i pastylki systemowej.
-- Sprawdzanie nowych wersji z GitHuba, pobieranie i instalacja przez system Android, bez sklepu.
+- Sprawdzanie nowych wersji z git.croolyy.com, pobieranie i instalacja przez system Android, bez sklepu.
 - Pełne kopie ZIP, opcjonalnie AES-256, walidowane i przywracane transakcyjnie.
 - Rzeczywista integracja Google Drive `appDataFolder`, **wymagająca konfiguracji OAuth właściciela**.
 - Jasny/ciemny/systemowy motyw i opcjonalne niewygaszanie ekranu w aplikacji.
@@ -68,8 +68,8 @@ stabilnego zestawu, bez wersji alpha/beta i bez dynamicznych `+`.
 
 Linux/macOS: `./gradlew assembleDebug`. Wynik: `app/build/outputs/apk/debug/app-debug.apk`.
 Instalacja: `adb install -r app/build/outputs/apk/debug/app-debug.apk`.
-Gotowe APK można pobrać z [oficjalnych wydań](https://github.com/CrooLyyCheck/croolyytimer/releases)
-bez konta GitHub, na warunkach [licencji](LICENSE).
+Gotowe APK można pobrać z [oficjalnych wydań](https://git.croolyy.com/CrooLyyCheck/croolyytimer/releases)
+bez konta, na warunkach [licencji](LICENSE).
 
 ### Podpisany release
 
@@ -88,7 +88,7 @@ Następnie uruchom:
 
 Wynik: `app/build/outputs/apk/release/`. Bez zmiennych podpisu powstaje
 `app-release-unsigned.apk`; nie jest to instalowalny podpisany release. Debug jest podpisany
-automatycznie. Testy i kompilację uruchamia się lokalnie; projekt nie używa GitHub Actions.
+automatycznie. Testy i kompilację można uruchomić lokalnie; na `main` wykonuje je Forgejo Actions.
 
 ## Odblokowanie zwykłego timera
 
@@ -117,7 +117,7 @@ Opcja `-NoPush` zapisuje tylko plik lokalny, do samodzielnego przeglądu i publi
 
 Od wersji **1.2** aplikacja pobiera aktualny weryfikator z repo przy każdej próbie trwałego
 odblokowania, a hasło sprawdza lokalnie. Ta czynność wymaga internetu; hasło nie jest wysyłane
-do GitHuba. Nie używamy starego weryfikatora z cache. Po poprawnym wpisaniu odblokowanie
+na serwer. Nie używamy starego weryfikatora z cache. Po poprawnym wpisaniu odblokowanie
 pozostaje trwałe także offline, po restarcie telefonu i po aktualizacji APK.
 Zmiana hasła nie cofa już przyznanych trwałych odblokowań.
 
@@ -247,7 +247,7 @@ i SHA certyfikatu. Bez nich połączenie nie zadziała. Biblioteka i lokalne kop
 
 **Ustawienia → Aktualizacje**: sprawdź, pobierz i zainstaluj nowe APK. Aplikacja sprawdza też
 nowe wersje przy uruchomieniu, najwyżej raz na 6 godzin. Pierwszą wersję z aktualizatorem (1.2)
-trzeba zainstalować ręcznie. Nie używamy serwera właściciela ani GitHub Actions.
+trzeba zainstalować ręcznie. Od 1.3.1 źródłem jest git.croolyy.com, wcześniej był nim GitHub.
 Instrukcja dla użytkownika i wydawcy: [docs/UPDATES.md](docs/UPDATES.md).
 
 ## Lokalne testy
@@ -266,7 +266,7 @@ i motywów w Robolectric, kalendarz, wykresy i wybór okładki. Testy powiadomie
 na API 35 i 36. Przygotowany test urządzeniowy obejmuje też odtworzenie Activity
 i wiele timerów. Wykonane próby i ograniczenia środowiska są opisane w raporcie weryfikacji.
 
-Zgodnie z decyzją właściciela projekt nie używa GitHub Actions. Weryfikacja jest lokalna.
+Te same testy uruchamia Forgejo Actions na git.croolyy.com. Projekt nie używa GitHub Actions.
 Aktualny zakres wykonanej weryfikacji jest w [docs/VALIDATION.md](docs/VALIDATION.md).
 
 Na Windows uruchamianym w pakiecie MSIX Java może zgłosić `Unable to establish loopback connection`.

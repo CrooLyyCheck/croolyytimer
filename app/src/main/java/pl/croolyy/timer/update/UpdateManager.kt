@@ -11,7 +11,7 @@ import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 import pl.croolyy.timer.BuildConfig
 import pl.croolyy.timer.data.sha256
-import pl.croolyy.timer.network.GitHubHttp
+import pl.croolyy.timer.network.RepoHttp
 import java.io.File
 
 enum class UpdatePhase { IDLE, CHECKING, DOWNLOADING, VERIFYING }
@@ -83,7 +83,7 @@ class UpdateManager(private val context: Context, private val scope: CoroutineSc
             try {
                 initial.await()
                 withContext(Dispatchers.IO) {
-                    val body = GitHubHttp.bytes(GitHubHttp.RAW + "updates.json?t=$now", 65_536).toString(Charsets.UTF_8)
+                    val body = RepoHttp.bytes(RepoHttp.RAW + "updates.json?t=$now", 65_536).toString(Charsets.UTF_8)
                     val parsed = UpdateCatalog.parse(body)
                     val temp = File(context.filesDir, "update-catalog.tmp")
                     temp.writeText(body)
@@ -107,7 +107,7 @@ class UpdateManager(private val context: Context, private val scope: CoroutineSc
             try {
                 withContext(Dispatchers.IO) {
                     partial.outputStream().use { output ->
-                        GitHubHttp.download(release.downloadUrl, output, release.size) { count ->
+                        RepoHttp.download(release.downloadUrl, output, release.size) { count ->
                             mutable.update { it.copy(progress = (count.toFloat() / release.size).coerceIn(0f, 1f)) }
                         }
                     }

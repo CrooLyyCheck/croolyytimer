@@ -95,7 +95,8 @@ jobs:
       - name: Prepare release files
         if: steps.version.outputs.release == 'true'
         run: |
-          python3 tools/prepare_update.py --apk app/build/outputs/apk/debug/app-debug.apk --channel preview
+          python3 tools/prepare_update.py --apk app/build/outputs/apk/debug/app-debug.apk --channel preview \
+            --notes "$(cat docs/UPDATE_NOTES.txt)"
           test -f "artifacts/CrooLyyTimer-${{ steps.version.outputs.version }}-debug.apk"
           cp updates.json artifacts/
           {
@@ -118,3 +119,9 @@ jobs:
           override: ${{ steps.version.outputs.unfinished == 'true' }}
           release-notes: ${{ env.NOTES }}
           prerelease: true
+      # Installed apps read updates.json from main, so update it only after the APK is public.
+      - name: Offer the release to installed apps
+        if: steps.version.outputs.version != ''
+        env:
+          TOKEN: ${{ github.token }}
+        run: python3 tools/publish_catalog.py --version "${{ steps.version.outputs.version }}"

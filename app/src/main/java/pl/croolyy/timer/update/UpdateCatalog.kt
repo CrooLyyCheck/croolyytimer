@@ -2,7 +2,7 @@ package pl.croolyy.timer.update
 
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
-import pl.croolyy.timer.network.GitHubHttp
+import pl.croolyy.timer.network.RepoHttp
 import pl.croolyy.timer.data.sha256File
 import java.io.File
 
@@ -12,8 +12,8 @@ const val MAX_APK_BYTES = 128L * 1024 * 1024
     val apkName: String, val sha256: String, val size: Long, val minSdk: Int,
     val signerSha256: Set<String>, val notes: String = "",
 ) {
-    val downloadUrl: String get() = "${GitHubHttp.REPO}/releases/download/$tag/$apkName"
-    val releaseUrl: String get() = "${GitHubHttp.REPO}/releases/tag/$tag"
+    val downloadUrl: String get() = "${RepoHttp.REPO}/releases/download/$tag/$apkName"
+    val releaseUrl: String get() = "${RepoHttp.REPO}/releases/tag/$tag"
     fun validate() {
         require(versionCode > 0 && versionName.matches(Regex("[0-9]+\\.[0-9]+\\.[0-9]+(?:-[A-Za-z0-9.-]+)?")))
         require(tag == "v$versionName")

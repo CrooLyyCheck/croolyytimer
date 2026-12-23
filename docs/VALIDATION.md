@@ -1,7 +1,10 @@
 # Weryfikacja CrooLyyTimer 1.3.0
 
 Data: **23 grudnia 2026**. Linux, JDK 21, Gradle Wrapper 9.4.1, Android SDK 37.0 (compile), target 36, min 26.
-Zgodnie z decyzją właściciela repozytorium **nie używa GitHub Actions**.
+Repozytorium nie używa GitHub Actions; testy, lint i budowanie na `main` wykonuje Forgejo Actions.
+
+**1.3.1** zmienia tylko adres aktualizacji i weryfikatora administratora na git.croolyy.com.
+Na jej kodzie przeszło wszystkie 65 testów, lint i budowanie debug. Aktualizacji 1.3.0 → 1.3.1 nie wykonano na telefonie.
 
 ## Automatyczne sprawdzenia
 
