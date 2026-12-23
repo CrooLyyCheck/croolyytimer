@@ -20,6 +20,16 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
+      # Maven Central rate-limits repeated full downloads (HTTP 429).
+      - name: Cache Gradle and Robolectric downloads
+        uses: https://data.forgejo.org/actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+            ~/.m2/repository
+          key: gradle-${{ hashFiles('**/*.gradle.kts', 'gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: gradle-
       - name: Install Android SDK
         run: ./tools/install-android-sdk.sh
       # A push to main publishes a release when versionName has none yet.
