@@ -22,6 +22,7 @@ Rzeczywiste komponenty Android wyrenderowane w testach Robolectric; przykładowa
 <p align="center">
   <img src="docs/screenshots/06-calendar-heatmap.png" width="250" alt="Kalendarz czytania z heatmapą" />
   <img src="docs/screenshots/08-book-statistics.png" width="250" alt="Wykres i szczegółowe statystyki książki" />
+  <img src="docs/screenshots/11-summary-year.png" width="250" alt="Podsumowanie roku" />
 </p>
 
 ## Co działa

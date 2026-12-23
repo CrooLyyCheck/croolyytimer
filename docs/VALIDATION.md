@@ -1,27 +1,28 @@
-# Weryfikacja CrooLyyTimer 1.2.1
+# Weryfikacja CrooLyyTimer 1.3.0
 
-Data: **9 listopada 2026**. Weryfikacja lokalna na Windows, JDK 21, Gradle Wrapper 9.4.1,
-Android SDK 37.0 (compile), target 36, min 26. Zgodnie z decyzją właściciela repozytorium
-**nie używa GitHub Actions**. Zakres wcześniejszego wydania uzupełniono o powiadomienie Androida 17.
+Data: **23 grudnia 2026**. Linux, JDK 21, Gradle Wrapper 9.4.1, Android SDK 37.0 (compile), target 36, min 26.
+Zgodnie z decyzją właściciela repozytorium **nie używa GitHub Actions**.
 
 ## Automatyczne sprawdzenia
 
 | Sprawdzenie | Wynik |
 | --- | --- |
-| Testy Kotlin / JVM / Robolectric | 56 testów, 0 błędów |
+| Testy Kotlin / JVM / Robolectric | 65 testów; każdy przeszedł, ale nie w jednym wspólnym przebiegu |
 | Testy skryptów Python | 2 testy, 0 błędów |
-| Android lint debug | 0 błędów, 26 ostrzeżeń o wersjach zależności i zaleceniach |
-| APK debug | zbudowany; podpis debug |
+| Android lint debug | 0 błędów, 26 ostrzeżeń |
+| APK debug | zbudowany; podpis nowym kluczem debug |
 | APK release | zbudowany z R8 i redukcją zasobów; bez klucza właściciela pozostaje unsigned |
 | APK testów urządzeniowych | zbudowany |
 
-Podpis debug został zweryfikowany narzędziem Android `apksigner verify --print-certs`.
-Metadane APK i suma kontrolna 1.2.1 są publikowane w `updates.json` oraz w wydaniu GitHub.
-APK: `CrooLyyTimer-1.2.1-debug.apk`, 24 497 663 B, `versionCode=4`.
-SHA-256: `4fac51d24f56d1cb9e218044453e144075885f9b96ea26c81c9cdf441019d233`.
-Sprawdzono zawartość APK: nie ma pliku weryfikatora ani wartości hasha administratora.
-SHA-1 certyfikatu: `FD:21:F8:38:94:E1:08:8B:BC:22:18:86:FF:28:C1:B3:77:0A:F9:32`,
-ten sam co 1.0.0. `aapt dump badging` potwierdza Android 8.0+ i target 36.
+Na użytym Linuksie `CoverSearchUiTest` czasem przerywa proces JVM w natywnym kodzie Robolectric.
+To samo występuje na niezmienionym kodzie 1.2.1. Test `NativeUiTest` czekał na bazę zamiast na ekran;
+poprawiony przeszedł 6 kolejnych prób.
+
+APK: `CrooLyyTimer-1.3.0-debug.apk`, 24 579 583 B, `versionCode=5`.
+SHA-256: `fb2fbb0c8872a457a28473a3daead45e7c8c73ba8d306469ec972f82b98d6b62`.
+SHA-1 **nowego** certyfikatu: `EB:13:A1:61:9B:72:F8:10:DA:23:59:AA:3C:26:3A:CB:00:FD:F0:16`.
+Klucz wersji 1.0–1.2.1 przepadł, więc przejście na 1.3.0 wymaga kopii ZIP i ponownej instalacji.
+Tego przejścia nie wykonano na telefonie.
 
 Polecenia:
 
@@ -57,6 +58,11 @@ python -m unittest discover -s tools/tests -v
   usuwanie duplikatów, limit propozycji, buforowanie zapytań i wybranego obrazu.
 - Interfejs wyszukania i wyboru dużej okładki z podstawionym transportem. Osobny test API 26
   potwierdza skopiowanie pobranego obrazu do prywatnego magazynu i przetrwanie usunięcia cache.
+- Podsumowania: granice tygodni, kwartałów i lat, suma słupków równa sumie okresu, porównanie trwającego
+  okresu z tą samą liczbą dni poprzedniego, ranking książek, pusta historia i sesje z przyszłą datą.
+- Baza w schemacie 2 (wersje 1.0–1.2.1) otwiera się bez migracji, z kompletem sesji i poprawnym podsumowaniem.
+  Format kopii ZIP nie zmienił się.
+- Interfejs podsumowań: wszystkie okresy, otwieranie miesiąca ze słupka, filtr książki i ciemny motyw.
 - Powiadomienia na API 35, 36 i 37: licznik w górę, nieruchomy czas na pauzie, prośba o promowanie,
   tożsamość działań dla konkretnej sesji i respektowanie usunięcia powiadomienia.
 - Android 17: systemowy `MetricStyle` z czasem w treści i główną metryką dla pastylki,

@@ -15,7 +15,16 @@ również sesji wstrzymanej. Dane biblioteki i przyznane trwałe odblokowanie po
 **Przejście z 1.1:** tę aktualizację trzeba zainstalować ręcznie z GitHub Releases. Dopiero 1.2+
 zawiera aktualizator. Nie trzeba odinstalowywać aplikacji.
 
+**Przejście z 1.0–1.2.1 na 1.3.0:** klucz tych wersji przepadł, a 1.3.0 ma nowy. Android wymaga
+kopii ZIP, odinstalowania starej aplikacji, instalacji 1.3.0 i przywrócenia kopii. Bez ZIP-a dane przepadną.
+Od 1.3.0 aktualizacje znów działają w aplikacji. Kroki są w [informacjach o wydaniu](RELEASE_NOTES.md).
+
 ## Wydanie kolejnej wersji przez właściciela
+
+Przed budowaniem skopiuj zachowany `debug.keystore` do `~/.android/` (Windows: `%USERPROFILE%\.android\`).
+Bez niego Gradle po cichu utworzy inny klucz, a aktualizacja zostanie odrzucona. SHA-256 certyfikatu od 1.3.0:
+`b7e9309502bd640ac32ecfec6fc189473d983bae25671426b6f28a0cf93f1c75`.
+Trzymaj klucz w co najmniej dwóch miejscach poza repozytorium.
 
 1. Zwiększ `versionCode` i zmień `versionName` w `app/build.gradle.kts`.
 2. Zbuduj APK tym samym kluczem co poprzednie wydanie. Dla obecnego kanału debug:
