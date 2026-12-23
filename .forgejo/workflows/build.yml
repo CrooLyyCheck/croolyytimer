@@ -17,7 +17,7 @@ jobs:
       SIGNER_SHA256: b7e9309502bd640ac32ecfec6fc189473d983bae25671426b6f28a0cf93f1c75
     steps:
       - uses: https://code.forgejo.org/actions/checkout@v4
-      - uses: https://code.forgejo.org/actions/setup-java@v4
+      - uses: https://data.forgejo.org/actions/setup-java@v4
         with:
           distribution: temurin
           java-version: "21"
@@ -76,7 +76,7 @@ jobs:
           } >> "$GITHUB_ENV"
       - name: Publish release
         if: github.ref_type == 'tag'
-        uses: https://code.forgejo.org/actions/forgejo-release@v2
+        uses: https://code.forgejo.org/actions/forgejo-release@v2.13.4
         with:
           direction: upload
           url: ${{ github.server_url }}
