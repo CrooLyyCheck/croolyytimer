@@ -43,6 +43,16 @@ Trzymaj klucz w co najmniej dwóch miejscach poza repozytorium.
 5. Dopiero gdy APK jest dostępne do pobrania, zatwierdź i wyślij `updates.json` na `main`.
    To moment udostępnienia aktualizacji aplikacjom. Nie są używane GitHub Actions.
 
+### Budowanie na git.croolyy.com
+
+Forgejo Actions (`.forgejo/workflows/build.yml`) testuje i buduje APK po każdym wysłaniu na `main`.
+Wysłanie tagu `v<versionName>` tworzy tam wydanie testowe z podpisanym APK, sumą kontrolną
+i gotowym `updates.json`, w którym trzeba uzupełnić `notes`. Klucz jest w sekrecie repozytorium
+`DEBUG_KEYSTORE_BASE64`; workflow sprawdza odcisk certyfikatu i przerywa przy niezgodności.
+
+Aplikacje do 1.3.0 włącznie szukają aktualizacji tylko na GitHubie. Do czasu przejścia na nowy adres
+te same pliki trzeba umieścić w GitHub Releases, a potem wysłać `updates.json` na `main` na GitHubie.
+
 Właściciel przechowuje klucz podpisujący poza repozytorium. `prepare_update.py` nie podpisuje
 APK i nie wysyła go automatycznie. Zmiana klucza wymaga osobnego planu migracji;
 aktualizator odrzuca pliki podpisane innym certyfikatem.

@@ -1,0 +1,89 @@
+name: Build
+
+on:
+  push:
+    branches: [main, "ci/**"]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: docker
+    timeout-minutes: 90
+    env:
+      ANDROID_HOME: /opt/android-sdk
+      # Certificate of the key used since 1.3.0. Installed apps reject any other.
+      SIGNER_SHA256: b7e9309502bd640ac32ecfec6fc189473d983bae25671426b6f28a0cf93f1c75
+    steps:
+      - uses: https://code.forgejo.org/actions/checkout@v4
+      - uses: https://code.forgejo.org/actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Install Android SDK
+        run: ./tools/install-android-sdk.sh
+      - name: Restore signing key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.DEBUG_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            umask 077
+            mkdir -p ~/.android
+            printf %s "$KEYSTORE_BASE64" | base64 -d > ~/.android/debug.keystore
+          elif [ "${{ github.ref_type }}" = tag ]; then
+            echo "DEBUG_KEYSTORE_BASE64 is required for a release" >&2
+            exit 1
+          else
+            echo "No signing key: this APK cannot update an installed app"
+          fi
+      - name: Test, lint and build
+        run: ./gradlew --no-daemon --continue testDebugUnitTest lintDebug assembleDebug
+      - name: Check signature
+        env:
+          HAS_KEY: ${{ secrets.DEBUG_KEYSTORE_BASE64 != '' }}
+        run: |
+          certs=$("$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs app/build/outputs/apk/debug/app-debug.apk)
+          echo "$certs"
+          if [ "$HAS_KEY" = true ]; then
+            echo "$certs" | grep -q "certificate SHA-256 digest: $SIGNER_SHA256"
+          fi
+      - name: Upload APK
+        uses: https://code.forgejo.org/forgejo/upload-artifact@v4
+        with:
+          name: CrooLyyTimer-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+      - name: Upload reports
+        if: failure()
+        uses: https://code.forgejo.org/forgejo/upload-artifact@v4
+        with:
+          name: reports
+          path: app/build/reports
+
+      - name: Prepare release files
+        if: github.ref_type == 'tag'
+        run: |
+          python3 tools/prepare_update.py --apk app/build/outputs/apk/debug/app-debug.apk --channel preview
+          version=${GITHUB_REF_NAME#v}
+          test -f "artifacts/CrooLyyTimer-$version-debug.apk" || { echo "Tag $GITHUB_REF_NAME does not match versionName" >&2; exit 1; }
+          cp updates.json artifacts/
+          {
+            echo 'NOTES<<END_OF_RELEASE_NOTES'
+            cat docs/RELEASE_NOTES.md
+            echo
+            echo END_OF_RELEASE_NOTES
+          } >> "$GITHUB_ENV"
+      - name: Publish release
+        if: github.ref_type == 'tag'
+        uses: https://code.forgejo.org/actions/forgejo-release@v2
+        with:
+          direction: upload
+          url: ${{ github.server_url }}
+          repo: ${{ github.repository }}
+          tag: ${{ github.ref_name }}
+          sha: ${{ github.sha }}
+          token: ${{ github.token }}
+          release-dir: artifacts
+          release-notes: ${{ env.NOTES }}
+          prerelease: true
