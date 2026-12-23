@@ -31,14 +31,17 @@ jobs:
         run: |
           version=$(sed -n 's/^ *versionName = "\([^"]*\)".*/\1/p' app/build.gradle.kts)
           test -n "$version"
-          status=$(curl -sS --retry 3 -o /dev/null -w '%{http_code}' -H "Authorization: token $TOKEN" \
+          status=$(curl -sS --retry 3 -o /tmp/release.json -w '%{http_code}' -H "Authorization: token $TOKEN" \
             "$GITHUB_SERVER_URL/api/v1/repos/$GITHUB_REPOSITORY/releases/tags/v$version")
           case "$status" in
-            404) release=true ;;
-            200) release=false ;;
+            404) release=true; unfinished=false ;;
+            # An interrupted upload leaves a draft: replace it.
+            200) unfinished=$(python3 -c 'import json; print(str(json.load(open("/tmp/release.json"))["draft"]).lower())')
+                 release=$unfinished ;;
             *) echo "Unexpected HTTP $status while checking release v$version" >&2; exit 1 ;;
           esac
-          echo "v$version: release=$release"
+          echo "v$version: release=$release unfinished=$unfinished"
+          echo "unfinished=$unfinished" >> "$GITHUB_OUTPUT"
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "release=$release" >> "$GITHUB_OUTPUT"
       - name: Restore signing key
@@ -102,5 +105,6 @@ jobs:
           sha: ${{ github.sha }}
           token: ${{ github.token }}
           release-dir: artifacts
+          override: ${{ steps.version.outputs.unfinished == 'true' }}
           release-notes: ${{ env.NOTES }}
           prerelease: true
