@@ -42,6 +42,11 @@ class NativeUiTest {
             "active=${repository.dao.active()}, sessions=${repository.dao.allSessions()}, settings=${repository.dao.settings()}"
         }, e) }
     }
+    /** The database commits before its Flow recomposes the screen. */
+    private fun clickWhenShown(text: String) {
+        compose.waitUntil(15000) { compose.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithText(text).performScrollTo().performClick()
+    }
     private fun screenshot(name: String) {
         val directory = File(requireNotNull(System.getProperty("croolyy.screenshots"))).apply { mkdirs() }
         compose.runOnIdle {
@@ -76,11 +81,11 @@ class NativeUiTest {
         compose.onNodeWithText("Czytaj teraz").performClick()
         waitFor { repository.dao.active() != null }
         screenshot("04-reading-timer")
-        compose.onNodeWithText("Pauza").performScrollTo().performClick()
+        clickWhenShown("Pauza")
         waitFor { repository.dao.active()?.running == false }
-        compose.onNodeWithText("Wznów").performScrollTo().performClick()
+        clickWhenShown("Wznów")
         waitFor { repository.dao.active()?.running == true }
-        compose.onNodeWithText("Zakończ").performScrollTo().performClick()
+        clickWhenShown("Zakończ")
         waitFor { repository.dao.allSessions().size == 1 }
         assertNull(runBlocking { repository.dao.allSessions().single().startPage })
         assertNull(runBlocking { repository.dao.allSessions().single().endPage })
@@ -90,7 +95,7 @@ class NativeUiTest {
         compose.onNodeWithText("Sztuka uważnego życia").performClick()
         compose.onNodeWithText("Czytaj teraz").performClick()
         waitFor { repository.dao.active() != null }
-        compose.onNodeWithText("Zakończ").performScrollTo().performClick()
+        clickWhenShown("Zakończ")
         waitFor { repository.dao.allSessions().size == 2 }
         org.robolectric.shadows.ShadowLooper.idleMainLooper(6, java.util.concurrent.TimeUnit.SECONDS)
         compose.mainClock.advanceTimeBy(6000)
@@ -107,6 +112,9 @@ class NativeUiTest {
         screenshot("09-settings-about")
         compose.onNodeWithTag("update-card").performScrollTo()
         screenshot("10-updates-settings")
+        compose.onNodeWithText("Statystyki", useUnmergedTree = true).performClick()
+        compose.onNodeWithTag("summary-overview").assertExists()
+        screenshot("16-summary-navigation")
     }
 }
 

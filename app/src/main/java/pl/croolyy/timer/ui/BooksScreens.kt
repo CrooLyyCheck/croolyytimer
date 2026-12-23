@@ -89,7 +89,7 @@ import java.time.*
 }
 
 @Composable fun BookDetailScreen(book: Book, state: LibraryState, vm: AppViewModel, onBack: () -> Unit,
-    onEdit: () -> Unit, onStart: (BookTimer) -> Unit, onActive: () -> Unit, onCalendar: () -> Unit) {
+    onEdit: () -> Unit, onStart: (BookTimer) -> Unit, onActive: () -> Unit, onCalendar: () -> Unit, onSummary: () -> Unit) {
     var addingTimer by remember { mutableStateOf(false) }
     var rename by remember { mutableStateOf<BookTimer?>(null) }
     var deleteTimer by remember { mutableStateOf<BookTimer?>(null) }
@@ -137,7 +137,7 @@ import java.time.*
             Text(if (pace != null) "Średnie tempo: ${"%.1f".format(Polish, pace)} min/stronę" else "Tempo pojawi się po sesji z pełnymi danymi stron.",
                 style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         } }
-        item { BookStatistics(book, sessions, onCalendar) }
+        item { BookStatistics(book, sessions, onSummary, onCalendar) }
         item { SectionTitle("Twoje stopery", "Osobny rytm na każdą okazję.") {
             IconButton({ addingTimer = true }) { Icon(Icons.Outlined.Add, "Dodaj stoper") }
         } }

@@ -105,9 +105,9 @@ import java.time.LocalDate
             bottomBar = { Column {
                 if (state.active != null && route != "focus" && operation == null) ActiveDock(state.active!!, state, vm) { nav.navigate("focus") { launchSingleTop = true } }
                 NavigationBar(containerColor = MaterialTheme.colorScheme.background, tonalElevation = 0.dp) {
-                    val tabs = listOf(Triple("timer", "Stoper", Icons.Outlined.Timer), Triple("books", "Książki", Icons.Outlined.AutoStories), Triple("calendar", "Kalendarz", Icons.Outlined.CalendarMonth), Triple("settings", "Ustawienia", Icons.Outlined.Tune))
+                    val tabs = listOf(Triple("timer", "Stoper", Icons.Outlined.Timer), Triple("books", "Książki", Icons.Outlined.AutoStories), Triple("calendar", "Kalendarz", Icons.Outlined.CalendarMonth), Triple("summary", "Statystyki", Icons.Outlined.BarChart), Triple("settings", "Ustawienia", Icons.Outlined.Tune))
                     tabs.forEach { (key, title, icon) ->
-                        val selected = when (key) { "books" -> route.startsWith("book") || route.startsWith("edit") || route == "new" || route == "focus"; "calendar" -> route.startsWith("calendar"); else -> route == key }
+                        val selected = when (key) { "books" -> route.startsWith("book") || route.startsWith("edit") || route == "new" || route == "focus"; "calendar" -> route.startsWith("calendar"); "summary" -> route.startsWith("summary"); else -> route == key }
                         NavigationBarItem(selected, { navigate(key) }, icon = { Icon(icon, null) }, label = { Text(title) })
                     }
                 }
@@ -120,7 +120,7 @@ import java.time.LocalDate
                     composable("books") { BooksScreen(state, vm, { nav.navigate("book/$it") }, { nav.navigate("new") }) }
                     composable("book/{id}") { backStack ->
                         val book = state.books.find { it.id == backStack.arguments?.getString("id") }
-                        if (book != null) BookDetailScreen(book, state, vm, { nav.popBackStack() }, { nav.navigate("edit/${book.id}") }, ::begin, { nav.navigate("focus") }, { nav.navigate("calendar/${book.id}") })
+                        if (book != null) BookDetailScreen(book, state, vm, { nav.popBackStack() }, { nav.navigate("edit/${book.id}") }, ::begin, { nav.navigate("focus") }, { nav.navigate("calendar/${book.id}") }, { nav.navigate("summary/${book.id}") })
                         else EmptyState(Icons.Outlined.MenuBook, "Książka niedostępna", "Wróć do biblioteki.") { TextButton({ navigate("books") }) { Text("Biblioteka") } }
                     }
                     composable("new") { BookFormScreen(null, vm) { nav.popBackStack() } }
@@ -130,6 +130,8 @@ import java.time.LocalDate
                     composable("focus") { FocusScreen(state, vm, ::finish, { navigate("books") }) }
                     composable("calendar") { CalendarScreen(state, vm.app.covers::file, onBook = { nav.navigate("book/$it") }) }
                     composable("calendar/{id}") { stack -> CalendarScreen(state, vm.app.covers::file, stack.arguments?.getString("id"), onBook = { nav.navigate("book/$it") }) }
+                    composable("summary") { SummaryScreen(state, vm.app.covers::file, onBook = { nav.navigate("book/$it") }) }
+                    composable("summary/{id}") { stack -> SummaryScreen(state, vm.app.covers::file, stack.arguments?.getString("id"), onBook = { nav.navigate("book/$it") }) }
                     composable("settings") { SettingsScreen(state.settings, access, vm, lastBackup, connected, backups,
                         { requestExport(false) }, { import.launch(arrayOf("application/zip", "application/octet-stream", "application/x-zip-compressed")) },
                         connectGoogle, disconnectGoogle, { requestExport(true) }, onInstallUpdate) }

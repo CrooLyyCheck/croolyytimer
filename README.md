@@ -31,6 +31,7 @@ Rzeczywiste komponenty Android wyrenderowane w testach Robolectric; przykładowa
 - Dowolna liczba nazwanych stoperów na książkę, sumowana historia i statystyki.
 - Wykresy 7/30 dni, tempo, serie dni, najdłuższa sesja i szacowany czas do końca książki.
 - Kalendarz z miesięczną heatmapą, filtrem książki i sesjami po kliknięciu daty.
+- Podsumowania dnia, tygodnia, miesiąca, kwartału, roku i całej historii ze szczegółowymi statystykami.
 - Jeden aktywny pomiar w całej aplikacji. Start, pauza, wznowienie, koniec i reset.
 - Dwa niezależne wymagania strony przed/po sesji, domyślnie włączone. Strony **0 i 1 są poprawne**.
 - Ostrzeżenie przy cofnięciu strony, późniejsza edycja stron i czasu sesji.
@@ -188,6 +189,21 @@ Kalendarz ma filtr książki, przełączanie miesięcy i klikalną heatmapę. Po
 konkretne książki, nazwy pomiarów, czas i zakres stron z wybranego dnia.
 Sesja jest przypisana do lokalnej daty rozpoczęcia; po przekroczeniu północy nie dzielimy
 czasu na dni, ponieważ historia nie zawiera wszystkich odcinków pauz.
+
+## Podsumowania
+
+Zakładka **Statystyki** podsumowuje dzień, tydzień (od poniedziałku), miesiąc, kwartał, rok lub całą historię,
+dla wszystkich książek albo jednej wybranej. Strzałki zmieniają okres, a dotknięcie słupka otwiera
+podsumowanie dnia, tygodnia lub miesiąca, który przedstawia.
+
+- Łączny czas i porównanie z poprzednim okresem. Trwający okres jest porównywany z tą samą liczbą dni poprzedniego.
+- Sesje, strony, tempo, dni z czytaniem, serie dni, średnia dzienna i średnia sesja.
+- Najlepszy dzień, najdłuższa sesja oraz pora dnia i dni tygodnia, w których czytasz.
+- Ranking książek z udziałem w czasie. Książka ukończona trafia do okresu swojej ostatniej sesji,
+  ponieważ biblioteka nie zapisuje daty ukończenia.
+
+Podsumowania są wyliczane z zapisanych sesji. Nie zmieniają bazy danych ani formatu kopii ZIP,
+więc obejmują też całą historię sprzed aktualizacji.
 
 ## Lokalne kopie zapasowe
 

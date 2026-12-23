@@ -39,6 +39,7 @@ private fun counted(value: Int, one: String, few: String, many: String) = "$valu
 }
 fun sessionCount(value: Int) = counted(value, "sesja", "sesje", "sesji")
 fun bookCount(value: Int) = counted(value, "książka", "książki", "książek")
+fun pageCount(value: Int) = counted(value, "strona", "strony", "stron")
 
 @Composable fun Brand(modifier: Modifier = Modifier) {
     Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {

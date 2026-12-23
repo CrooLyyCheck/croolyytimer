@@ -51,7 +51,7 @@ class AnalyticsUiTest {
         compose.onNodeWithTag("calendar-session-two").assertExists().performClick()
         assertEquals(second.id, opened)
         compose.onNodeWithTag("calendar-list").performScrollToIndex(1)
-        compose.onNodeWithText(second.title).performClick()
+        compose.onAllNodesWithText(second.title).onFirst().performClick()
         compose.onNodeWithTag("calendar-list").performScrollToNode(hasTestTag("calendar-session-two"))
         compose.onNodeWithTag("calendar-session-one").assertDoesNotExist()
         compose.onNodeWithTag("calendar-session-two").assertExists()

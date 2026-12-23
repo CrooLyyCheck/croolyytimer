@@ -35,7 +35,7 @@ import java.time.format.TextStyle
 
 private fun dayLabel(date: LocalDate) = date.format(DateTimeFormatter.ofPattern("d MMMM yyyy", Polish))
 
-@Composable fun BookStatistics(book: Book, sessions: List<ReadingSession>, onCalendar: () -> Unit) {
+@Composable fun BookStatistics(book: Book, sessions: List<ReadingSession>, onSummary: () -> Unit = {}, onCalendar: () -> Unit) {
     val analytics = remember(sessions) { ReadingAnalytics(sessions) }
     val today = LocalDate.now()
     var range by rememberSaveable(book.id) { mutableIntStateOf(7) }
@@ -63,11 +63,21 @@ private fun dayLabel(date: LocalDate) = date.format(DateTimeFormatter.ofPattern(
             Metric(analytics.longestStreak().toString(), "najdłuższa seria dni", Modifier.weight(1f))
             Metric(analytics.pagesPerHour?.let { "%.1f".format(Polish, it) } ?: "—", "stron na godzinę", Modifier.weight(1f))
         }
+        if (sessions.isNotEmpty()) {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                Metric(shortTime(analytics.totalMs / analytics.daysWithSessions), "na dzień z czytaniem", Modifier.weight(1f))
+                Metric(analytics.currentStreak(today).toString(), "obecna seria dni", Modifier.weight(1f))
+            }
+            val dates = analytics.byDate.keys
+            Text(listOf(dates.min(), dates.max()).distinct().joinToString(" – ") { dayLabel(it) }.let { "Czytana: $it" },
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
         analytics.estimatedRemainingMs(book)?.takeIf { !book.finished && it > 0 }?.let { remaining ->
             Text("Do końca około ${shortTime(remaining)}", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
             Text("Na podstawie Twojego dotychczasowego tempa.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         TextButton(onCalendar, Modifier.fillMaxWidth()) { Icon(Icons.Outlined.CalendarMonth, null); Spacer(Modifier.width(8.dp)); Text("Zobacz kalendarz tej książki") }
+        TextButton(onSummary, Modifier.fillMaxWidth()) { Icon(Icons.Outlined.BarChart, null); Spacer(Modifier.width(8.dp)); Text("Podsumowania tej książki") }
     }
 }
 
