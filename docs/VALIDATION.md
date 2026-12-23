@@ -20,7 +20,7 @@ Test `NativeUiTest` czekał na bazę zamiast na ekran;
 poprawiony przeszedł 6 kolejnych prób.
 
 APK: `CrooLyyTimer-1.3.0-debug.apk`, 24 579 583 B, `versionCode=5`.
-SHA-256: `fb2fbb0c8872a457a28473a3daead45e7c8c73ba8d306469ec972f82b98d6b62`.
+SHA-256: `fd4b9d7c5d97f8a20f9a149dbfb6e497b91a1093fd2b81fb0d0e91a9ebee75d6`.
 SHA-1 **nowego** certyfikatu: `EB:13:A1:61:9B:72:F8:10:DA:23:59:AA:3C:26:3A:CB:00:FD:F0:16`.
 Klucz wersji 1.0–1.2.1 przepadł, więc przejście na 1.3.0 wymaga kopii ZIP i ponownej instalacji.
 Tego przejścia nie wykonano na telefonie.
