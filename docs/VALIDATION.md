@@ -7,15 +7,16 @@ Zgodnie z decyzją właściciela repozytorium **nie używa GitHub Actions**.
 
 | Sprawdzenie | Wynik |
 | --- | --- |
-| Testy Kotlin / JVM / Robolectric | 65 testów; każdy przeszedł, ale nie w jednym wspólnym przebiegu |
+| Testy Kotlin / JVM / Robolectric | 65 testów, 0 błędów w jednym przebiegu |
 | Testy skryptów Python | 2 testy, 0 błędów |
 | Android lint debug | 0 błędów, 26 ostrzeżeń |
 | APK debug | zbudowany; podpis nowym kluczem debug |
 | APK release | zbudowany z R8 i redukcją zasobów; bez klucza właściciela pozostaje unsigned |
 | APK testów urządzeniowych | zbudowany |
 
-Na użytym Linuksie `CoverSearchUiTest` czasem przerywa proces JVM w natywnym kodzie Robolectric.
-To samo występuje na niezmienionym kodzie 1.2.1. Test `NativeUiTest` czekał na bazę zamiast na ekran;
+`CoverSearchUiTest` czasem przerywał proces JVM: dwa podglądy okładek naraz inicjowały natywne
+dekodowanie Robolectric. Test inicjuje je teraz wcześniej i przeszedł 12 kolejnych prób.
+Test `NativeUiTest` czekał na bazę zamiast na ekran;
 poprawiony przeszedł 6 kolejnych prób.
 
 APK: `CrooLyyTimer-1.3.0-debug.apk`, 24 579 583 B, `versionCode=5`.

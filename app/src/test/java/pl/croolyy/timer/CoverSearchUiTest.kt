@@ -1,6 +1,7 @@
 package pl.croolyy.timer
 
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Color
 import android.net.Uri
@@ -31,6 +32,10 @@ class CoverSearchUiTest {
                 .compress(Bitmap.CompressFormat.JPEG, 90, output)
             output.toByteArray()
         }
+        // Robolectric's native file decoding aborts the JVM if two threads initialize it at once,
+        // which the parallel previews below would do. Initialize it here first.
+        val warmUp = File.createTempFile("cover", ".jpg", compose.activity.cacheDir).apply { writeBytes(image) }
+        assertNotNull(BitmapFactory.decodeFile(warmUp.path))
         val client = OpenLibraryClient(compose.activity.cacheDir) { url, _ ->
             if (url.contains("search.json")) """{"docs":[
                 {"title":"Mały Książę","author_name":["Antoine de Saint-Exupéry"],"cover_i":123,"first_publish_year":1943},
